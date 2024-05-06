@@ -102,7 +102,7 @@ class SpatialAttnProcessor2_0(torch.nn.Module):
         global height,width
         if write:
             # print(f"white:{cur_step}")
-            self.id_bank[cur_step] = [hidden_states[:self.id_length], hidden_states[self.id_length:]]
+            self.id_bank[cur_step] = [hidden_states[:self.id_length].clone(), hidden_states[self.id_length:].clone()]
         else:
             encoder_hidden_states = torch.cat((self.id_bank[cur_step][0].to(self.device),hidden_states[:1],self.id_bank[cur_step][1].to(self.device),hidden_states[1:]))
         # 判断随机数是否大于0.5
